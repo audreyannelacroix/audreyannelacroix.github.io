@@ -1,0 +1,83 @@
+:root {
+  --rose: #b07d78;      /* rose du titre et de la barre */
+  --brun: #7a4441;      /* brun des sous-titres */
+  --fond: #f5eee6;      /* fond crème */
+  --texte: #3d3d3d;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--texte);
+  background-color: var(--fond);
+}
+
+.main-container {
+  max-width: 860px;
+  background-color: var(--fond);
+}
+
+/* Titre, auteur, date */
+h1.title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--rose);
+  margin-top: 1.5em;
+}
+h4.author, h4.date {
+  text-align: center;
+  font-weight: normal;
+  color: var(--brun);
+}
+h1.title + h4.author { margin-top: 1em; }
+h4.date { margin-bottom: 2.5em; }
+
+/* Sections */
+h2 {
+  color: var(--rose);
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--rose);
+  padding-bottom: 0.3em;
+  margin-top: 2.2em;
+}
+h3 {
+  color: var(--brun);
+  font-size: 1.2rem;
+  font-style: italic;
+  margin-top: 1.6em;
+}
+
+p { text-align: justify; }
+
+/* Figures et légendes */
+img, .figure img {
+  display: block;
+  margin: 1em auto;
+}
+p.caption {
+  text-align: center;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--brun);
+}
+
+/* Table des matières */
+#TOC { font-family: Arial, Helvetica, sans-serif; font-size: 0.9em; }
+.list-group-item { background-color: var(--fond); }
+.list-group-item.active,
+.list-group-item.active:hover,
+.list-group-item.active:focus {
+  background-color: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+
+/* Médiagraphie : retrait suspendu (APA) */
+.mediagraphie p {
+  text-align: left;
+  padding-left: 2em;
+  text-indent: -2em;
+  margin-bottom: 0.9em;
+}

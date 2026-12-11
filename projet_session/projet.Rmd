@@ -1,9 +1,134 @@
-title: "Titre de ton projet"
-author: "Ton nom"
-date: "`r Sys.Date()`"
+---
+title: "Satisfaction envers la performance du gouvernement selon le genre"
+author: "Audrey-Anne Lacroix"
+date: "11 décembre 2026"
 output:
   html_document:
     toc: true
-    toc_float: true
-    theme: flatly
+    toc_float:
+      collapsed: false
+    theme: cosmo
+    css: style.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+## 1. Introduction 
+
+La littérature sur les attitudes politiques montre que les hommes et les femmes ne sont pas toujours alignés dans leurs attitudes envers l'État. Ce non-alignement peut porter sur la taille de l'État, sur les services offerts à la population ou sur son intervention dans la communauté (Hansen et Goenaga, 2021). Il peut aussi s'observer dans l'évaluation de la performance gouvernementale. Cependant, la performance d'un gouvernement se juge difficilement de façon strictement factuelle, puisque la plupart des jugements individuels découlent d'attentes et d'affiliations politiques propres à chacun (Jilke et Baekgaard, 2020).
+
+Nous pouvons donc nous demander : les hommes et les femmes évaluent-ils différemment la performance du gouvernement? Cette question est importante, puisque l'évaluation de la performance gouvernementale peut influencer la confiance envers les institutions, la participation électorale et le choix de voter ou non. La littérature sur l'écart de satisfaction à l'égard du gouvernement en fonction du genre suggère que les hommes et les femmes ont des attentes, des priorités et des expériences différentes face à l'État, ce qui pourrait se traduire par des niveaux de satisfaction distincts envers les actions du gouvernement et envers le gouvernement lui-même. Les femmes sont toutefois davantage perçues comme étant sévères à l'égard de la performance gouvernementale (Alzahrani et al., 2018; Dimitriades et Maroudas, 2007).
+
+Deux hypothèses peuvent donc être formulées à la suite de la recherche documentaire sur le sujet :
+
+**H0 :** Il n'existe pas de différence significative entre les hommes et les femmes dans l'évaluation de la performance du gouvernement.
+
+**H1 :** Les femmes sont moins satisfaites de la performance du gouvernement que les hommes.
+
+Ce travail de recherche sera réalisé à partir des données du Comparative Study of Electoral Systems (CSES), en comparant la satisfaction des hommes et des femmes envers le gouvernement. Au préalable, une revue de littérature sera effectuée afin de dresser un état des connaissances sur le sujet et de dériver les hypothèses.
+
+Dans un premier temps, à partir de la question de recherche, une recherche initiale sera menée dans LeapSpace, un assistant de recherche fondé sur l'intelligence artificielle qui permet d'explorer la littérature existante et de dégager les principaux consensus, en s'appuyant sur des sources académiques vérifiables. Elle sera poursuivie dans Google Scholar, afin de repérer d'autres articles scientifiques qui n'auraient pas été présentés par LeapSpace. Enfin, Zotero, un outil de classification des sources, servira à regrouper et organiser les sources, puis à générer la bibliographie uniforme.
+
+## 2. Collecte de données
+
+Les données proviennent du Comparative Study of Electoral Systems (CSES), un programme qui récolte des données post-électorales réalisées dans de nombreux pays depuis 30 ans. Le module 5, celui qui sera utilisé dans le cadre de cette recherche, utilise les données de 2016 à 2021 dans 13 pays différents, contenant 23 variables et près de 21 000 répondants. Les réponses sont ensuite nettoyées et diffusées dans une base de données unique, ce qui permet de comparer les attitudes des citoyens entre les pays et au fil du temps. Cette base de données a été mobilisée puisqu'elle contient à la fois une variable de genre et une variable mesurant l'évaluation du gouvernement. Les données sont en accès libre et accompagnées d'un codebook détaillé qui documente chaque variable.
+
+La collecte s'est faite en trois étapes. Premièrement, les données du module 5 ont été téléchargées depuis le site du CSES, avec le codebook et la documentation, au format csv. Ensuite, le codebook a permis de repérer les variables nécessaires : la variable dépendante, soit la perception de la performance gouvernementale, notée de 1 à 4, où 1 correspond à très mauvais et 4 à très bien, ainsi que la variable indépendante, soit le genre binaire, où 1 correspond à homme et 0 à femme. Troisièmement, l'échantillon a été délimité, soit l'ensemble des répondants.
+
+Cette collecte comporte certaines limites. Au niveau des données recueillies, la satisfaction envers le gouvernement est une mesure subjective qui peut refléter des affiliations partisanes. La variable de genre est mesurée de façon binaire, ce qui ne capte pas toute la diversité des identités de genre. Finalement, malgré notre interprétation, le contexte politique et culturel peut influencer l'interprétation des questions quant à l'évaluation de la performance du gouvernement d'un pays à l'autre (Canache et al., 2001).
+
+## 3. Analyse
+
+Pour analyser les données de la base CSES, le langage R, libre et reproductible, a été exécuté dans Positron. La manipulation des données a été réalisée avec le tidyverse, notamment le package dplyr pour le nettoyage et la transformation des variables et le package ggplot2 pour la production des graphiques.
+
+Les principales variables analysées sont le genre, la performance du gouvernement et, dans un second temps, l'âge.
+
+Deux visualisations ont été produites. Le graphique 1 présente la satisfaction moyenne à l'égard de la performance du gouvernement selon le genre. L'axe vertical débute à zéro afin de présenter un graphique juste. Le graphique montre que les femmes sont généralement plus satisfaites à l'égard de la performance du gouvernement que les hommes. Cette variation est cependant très minime, n'indiquant pas une relation claire entre le genre et l'évaluation de la performance du gouvernement.
+
+Le graphique 2 croise le groupe d'âge, le genre et la satisfaction moyenne, et y ajoute des intervalles de confiance à 95 %. Ces intervalles permettent d'évaluer si les écarts observés entre les hommes et les femmes, au sein de chaque groupe d'âge, sont conséquents ou s'ils pourraient résulter de la variation de l'échantillonnage. Ce graphique montre, une fois de plus, que les femmes sont plus satisfaites de la performance du gouvernement que les hommes dans les trois groupes d'âge. L'écart est toutefois plus net chez les 35-54 ans et chez les 55 ans et plus, alors que les intervalles se chevauchent chez les 18-34 ans. Le graphique indique également que la satisfaction moyenne des femmes varie moins d'un groupe d'âge à l'autre que celle des hommes.
+
+### Préparation des données
+
+```{r preparation, message=FALSE, warning=FALSE}
+library(tidyverse)
+
+cses <- readRDS("CSES_1.rds")
+
+valeurs_manquantes <- c(7, 8, 9, 97, 98, 99)
+
+cses_clean <- cses %>%
+  mutate(
+    perf_gov = ifelse(perf_gov %in% valeurs_manquantes, NA, perf_gov),
+    genre_label = case_when(genre == 1 ~ "Homme", genre == 0 ~ "Femme", TRUE ~ NA_character_),
+    groupe_age = cut(age, breaks = c(17, 34, 54, Inf), labels = c("18-34", "35-54", "55+"))
+  ) %>%
+  filter(!is.na(genre_label))
+```
+
+### Graphique 1 : satisfaction moyenne selon le genre
+
+```{r graphique1, message=FALSE, warning=FALSE, fig.width=6, fig.height=5, fig.cap="Graphique 1 : satisfaction moyenne à l'égard de la performance du gouvernement selon le genre"}
+moy_genre <- cses_clean %>%
+  filter(!is.na(perf_gov)) %>%
+  group_by(genre_label) %>%
+  summarise(moyenne = mean(perf_gov), .groups = "drop")
+
+ggplot(moy_genre, aes(x = genre_label, y = moyenne)) +
+  geom_col(fill = "grey40") +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.05))) +
+  labs(title = "Satisfaction du gouvernement selon le genre",
+       x = NULL, y = "Satisfaction moyenne", caption = "Source : CSES.") +
+  theme_minimal(base_size = 12)
+```
+
+### Graphique 2 : satisfaction moyenne selon l'âge et le genre
+
+```{r graphique2, message=FALSE, warning=FALSE, fig.width=10, fig.height=6, fig.cap="Graphique 2 : satisfaction moyenne selon le groupe d'âge et le genre (intervalles de confiance à 95 %)"}
+graph2_data <- cses_clean %>%
+  filter(!is.na(perf_gov), !is.na(groupe_age)) %>%
+  group_by(groupe_age, genre_label) %>%
+  summarise(moyenne = mean(perf_gov),
+            se = sd(perf_gov) / sqrt(n()), .groups = "drop")
+
+ggplot(graph2_data, aes(x = groupe_age, y = moyenne, color = genre_label, group = genre_label)) +
+  geom_point(size = 3, position = position_dodge(width = 0.3)) +
+  geom_errorbar(aes(ymin = moyenne - 1.96 * se, ymax = moyenne + 1.96 * se),
+                width = 0.15, position = position_dodge(width = 0.3)) +
+  scale_color_manual(values = c("Homme" = "#4A90E2", "Femme" = "#E94B7D"), name = NULL) +
+  labs(title = "Satisfaction du gouvernement selon l'âge et le genre",
+       x = "Groupe d'âge", y = "Satisfaction moyenne (IC à 95 %)",
+       caption = "Source : CSES.") +
+  theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 14), legend.position = "top")
+```
+
+## 4. Discussion
+
+Dans le contexte de cette recherche, les résultats montrent que les femmes sont légèrement plus satisfaites de la performance du gouvernement que les hommes (graphique 1). Cet écart est observé dans les trois groupes d'âge, mais il est plus marqué chez les 35-54 ans et les 55 ans et plus, alors que les intervalles de confiance se chevauchent chez les 18-34 ans (graphique 2). Ces résultats ne soutiennent pas l'hypothèse H1, qui prévoyait une plus faible satisfaction chez les femmes.
+
+Différents outils ont été mobilisés afin d'effectuer une recherche soutenue et optimisée. D'abord, au niveau de la recherche documentaire incluant la revue de littérature, la théorie, la question de recherche et les hypothèses, ce sont les outils LeapSpace, Google Scholar et Zotero qui ont davantage été mobilisés. LeapSpace et Google Scholar ont tous deux été utiles afin de repérer ce que la littérature présente à propos de la satisfaction envers le gouvernement en fonction du genre. LeapSpace se démarque au niveau de sa transparence. En effet, sur cet outil, l'ensemble des éléments de réponse sont soutenus par des sources académiques indiquant l'endroit d'où provient l'information. Google Scholar, de son côté, se démarque pour son accessibilité. Facile d'accès dès le navigateur, cet outil propose des sources crédibles ainsi que les PDF, facilitant la lecture. Zotero a également été utilisé à cette étape, mais aussi pendant l'ensemble de la rédaction, puisque cet outil permet de regrouper les sources utilisées lors de la revue de littérature et sera également pertinent lors de la mise en place de la bibliographie. Cet outil se démarque par sa compatibilité avec les autres outils. En effet, une extension peut être installée sur LeapSpace et sur Google Scholar, facilitant l'intégration des sources dans un seul et même espace. À l'étape de l'interprétation et de la visualisation, R et Positron ont tous deux été utilisés pour la création de différents graphiques à l'aide d'une base de données. Cela a permis une interprétation plus facile et visuelle des résultats à notre question de recherche. Positron se démarque par sa traçabilité. En effet, il est possible de retracer chacune des étapes de la création des visuels. Cela permet donc de modifier les lignes de code en cas d'erreurs ou pour modifier les titres ou les couleurs des graphiques. Finalement, la rédaction du travail s'est faite en Markdown, un langage de balisage favorisant une meilleure mise en forme tout en étant facilement modifiable.
+
+## Médiagraphie
+
+::: {.mediagraphie}
+
+Alzahrani, L., Al-Karaghouli, W., & Weerakkody, V. (2018). Investigating the impact of citizens' trust toward the successful adoption of e-government: A multigroup analysis of gender, age, and internet experience. *Information Systems Management, 35*(2), 124-146.
+
+Canache, D., Mondak, J. J., & Seligson, M. A. (2001). Meaning and measurement in cross-national research on satisfaction with democracy. *Public Opinion Quarterly*,
+
+Dimitriades, Z. S., & Maroudas, T. S. (2007). Demographic predictors of service satisfaction in Greek public organizations. *Measuring Business Excellence, 11*(2), 32-43.
+
+Hansen, M. A., & Goenaga, A. (2021). Gender and democratic attitudes: Do women and men prioritize different democratic institutions? *Politics & Gender, 17*(1), 23-52.
+
+Jilke, S., & Baekgaard, M. (2020). The political psychology of citizen satisfaction: Does functional responsibility matter? *Journal of Public Administration Research and Theory, 30*(1), 130-143.
+
+:::
+
+
+
+
+
+
     
