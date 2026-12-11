@@ -1,5 +1,5 @@
 ---
-title: "Satisfaction envers la performance du gouvernement selon le genre"
+title: "La satisfaction envers la performance gouvernementale : une question de genre ?"
 author: "Audrey-Anne Lacroix"
 date: "11 décembre 2026"
 output:
